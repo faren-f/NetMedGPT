@@ -1,0 +1,44 @@
+data/*
+!data/README.md
+*.rds
+*.csv
+*.pt
+*.pdf
+*.json
+*.html
+*.sh
+*.arrow
+*.pkl
+*.pth
+*.log
+*.safetensors
+*.png
+Result/
+AMiner/
+MetaPath2Vec/Result
+
+*.ipynb_checkpoints
+__pycache__/
+.DS_Store
+.Rhistory
+tmp/
+other/
+explanations/
+paper/
+
+# own analyses, not part of the repository
+private/
+
+# run instructions and analysis notes of the revision (kept locally, not in the repository)
+revision_scripts/*.txt
+revision_scripts/curated_kg_training/README.txt
+
+# supplementary statistics table (paired tests, effect sizes, confidence intervals): kept in the repository
+!reproduce_plots/results/statistical_significance_all_methods.csv
+
+# build artefact of the editable install
+netmedgpt.egg-info/
+
+# local working folders, not part of the repository
+old/
+revision_scripts/
