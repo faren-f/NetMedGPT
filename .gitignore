@@ -23,3 +23,7 @@ revision_scripts/
 
 # supplementary statistics table (paired tests, effect sizes, confidence intervals): kept in the repository
 !reproduce_plots/results/statistical_significance_all_methods.csv
+
+# release archive of the data download (built locally, not part of the repository)
+data_netmedgpt/
+data.zip

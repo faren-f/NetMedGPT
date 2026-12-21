@@ -49,16 +49,11 @@ pip install -e . --no-deps
 
 ### 2. Data download
 
-Download the `data/` directory using **one** of the following options.
-
-#### Option A: QR code
-
-<img width="164" height="164" alt="download" src="https://github.com/user-attachments/assets/102ebeaa-c495-4606-a4e3-ba0450c98113" />
-
-#### Option B: Command line
+Download the `data/` directory (56 GB) from
+<https://cloud.uni-hamburg.de/s/kWoJoGQA8RWW2bL>, or from the command line:
 
 ```bash
-wget --content-disposition "https://cloud.uni-hamburg.de/s/PpYfeeff3BQpoLA/download?accept=zip"
+wget --content-disposition "https://cloud.uni-hamburg.de/s/kWoJoGQA8RWW2bL/download"
 unzip data.zip
 rm data.zip
 ```
@@ -177,7 +172,7 @@ python inference_drug_repurposing.py [arguments]
   **Default:** `0`
 
 - *--head_csv*  
-  Path to a CSV file containing disease node indices  
+  Path to a CSV file containing disease node indices (one column `head_index`; example: `data/example_diseases.csv`)  
   **Type:** string  
   **Required:** yes
 
@@ -215,7 +210,7 @@ python inference_multi_task.py [arguments]
   **Default:** `0`
 
 - *--head_csv*  
-  Path to a CSV file containing head node indices  
+  Path to a CSV file containing head node indices (one column `head_index`; example: `data/example_diseases.csv`)  
   **Type:** string  
   **Required:** yes
 
@@ -249,10 +244,10 @@ python inference_multi_task.py [arguments]
 ```
 python inference_multi_task.py \
   --gpu 0 \
-  --head_csv data/heads.csv \
-  --head_type drug \
-  --tail_type gene/protein \
-  --relation_type drug_protein \
+  --head_csv data/example_diseases.csv \
+  --head_type disease \
+  --tail_type drug \
+  --relation_type contraindication \
   --N_top 20 \
   --batch_size 1
 ```
@@ -352,6 +347,16 @@ python subnetwork_generator.py --gpu 0 --head_index 14016 --frequency 0.10
 - The *--head_index* must correspond to valid node indices in the knowledge graph.
 - The combination of *--head_type*, *--tail_type*, and *--relation_type* must be consistent with the knowledge graph.
 - The output subnetwork can be used for downstream visualization and mechanistic analysis.
+
+## Reproducing the Figures
+
+The notebook `reproduce_plots/reproduce_plots.ipynb` redraws the figures of the paper.
+Run it from the `reproduce_plots/` folder.
+
+It reads the result tables from `data/results/` (part of the data download) and writes the
+figures as PDF to `reproduce_plots/results/<scenario>/`.
+
+---
 
 #### Citation
 If you use  **NetMedGPT** in your research, please cite our work:
